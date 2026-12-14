@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech | Dashboard del Estudiante</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <header class="main-header" role="banner">
+        <a href="dashboard.html" class="brand-title">EduTech | Universidad Innovación</a>
+        <nav class="main-nav" role="navigation" aria-label="Menú del estudiante">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="calificaciones.html" class="nav-link">Calificaciones</a>
+            <span id="nombreUsuarioActivo" class="nav-user"></span>
+            <button type="button" id="btnLogout" class="btn-logout">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="container" role="main">
+        <h1 class="page-title">Panel Académico del Estudiante</h1>
+
+        <section class="kpi-grid" aria-label="Indicadores académicos">
+            <article class="card">
+                <span class="kpi-label">Promedio Semestral</span>
+                <div class="kpi-number">8.95 / 10</div>
+            </article>
+            <article class="card">
+                <span class="kpi-label">Créditos Aprobados</span>
+                <div class="kpi-number">180 / 240</div>
+            </article>
+            <article class="card">
+                <span class="kpi-label">Materias Matriculadas</span>
+                <div class="kpi-number">6 Cursos</div>
+            </article>
+        </section>
+
+        <section class="dashboard-columns">
+            <article class="card">
+                <h2>Horario de Clases del Día</h2>
+                <ul class="list-clean">
+                    <li class="list-item">
+                        <div>
+                            <strong>Computación Paralela y Distribuida</strong><br>
+                            <small>07:00 - 09:00 | Ing. Carlos Mendoza</small>
+                        </div>
+                        <span class="badge badge-info">Lab. 302</span>
+                    </li>
+                    <li class="list-item">
+                        <div>
+                            <strong>Desarrollo Móvil Android</strong><br>
+                            <small>09:00 - 11:00 | Ing. Elena Torres</small>
+                        </div>
+                        <span class="badge badge-info">Aula 105</span>
+                    </li>
+                    <li class="list-item">
+                        <div>
+                            <strong>Interacción Hombre-Máquina</strong><br>
+                            <small>11:00 - 13:00 | MSc. Roberto Gómez</small>
+                        </div>
+                        <span class="badge badge-info">Lab. UX</span>
+                    </li>
+                </ul>
+            </article>
+
+            <aside class="card">
+                <h2>Avisos Académicos</h2>
+                <ul class="list-clean">
+                    <li class="list-item">
+                        <span><strong>Notas publicadas:</strong> Ya puedes consultar el Parcial 2 de Aplicaciones Web.</span>
+                    </li>
+                    <li class="list-item">
+                        <span><strong>Cambio de aula:</strong> Móviles Android se dictará hoy en el Aula 105.</span>
+                    </li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

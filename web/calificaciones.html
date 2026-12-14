@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech | Consulta de Calificaciones</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+
+
+<body>
+    <header class="main-header" role="banner">
+        <a href="dashboard.html" class="brand-title">EduTech | Universidad Innovación</a>
+        <nav class="main-nav" role="navigation" aria-label="Menú del estudiante">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="calificaciones.html" class="nav-link">Calificaciones</a>
+            <span id="nombreUsuarioActivo" class="nav-user"></span>
+            <button type="button" id="btnLogout" class="btn-logout">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="container" role="main">
+        <h1 class="page-title">Registro y Consulta de Calificaciones</h1>
+
+        <section class="filter-panel" aria-label="Filtros de búsqueda y ordenamiento">
+            <div>
+                <label for="inputBusqueda" class="form-label">Buscar por asignatura o código:</label>
+                <input type="search" id="inputBusqueda" class="form-control" placeholder="Ej. Web, Android, TI-401...">
+            </div>
+
+            <div>
+                <label for="selectEstado" class="form-label">Estado de aprobación:</label>
+                <select id="selectEstado" class="form-control">
+                    <option value="TODOS">Todos los estados</option>
+                    <option value="APROBADO">Aprobados (>= 7.0)</option>
+                    <option value="REPROBADO">Reprobados (< 7.0)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="selectOrden" class="form-label">Ordenar listado por:</label>
+                <select id="selectOrden" class="form-control">
+                    <option value="materia-asc">Asignatura (A - Z)</option>
+                    <option value="nota-desc">Nota Final (Mayor a Menor)</option>
+                    <option value="nota-asc">Nota Final (Menor a Mayor)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <table class="data-table" aria-label="Tabla dinámica de calificaciones">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Asignatura</th>
+                        <th>Parcial 1</th>
+                        <th>Parcial 2</th>
+                        <th>Nota Final</th>
+                        <th>Asistencia</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyCalificaciones">
+                    <!-- Filas inyectadas dinámicamente desde assets/js/calificaciones.js -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Vinculación limpia al script externo -->
+    <script src="assets/js/calificaciones.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>
