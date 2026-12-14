@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../db/database_helper.dart';
 
+// Pantalla de inicio: presenta los datos generales del estudiante y un resumen académico.
 class InicioScreen extends StatefulWidget {
   final void Function(int indice) onCambiarTab;
 
@@ -11,6 +12,7 @@ class InicioScreen extends StatefulWidget {
   State<InicioScreen> createState() => _InicioScreenState();
 }
 
+// Mantiene los datos que se muestran en el resumen y permite actualizar la información.
 class _InicioScreenState extends State<InicioScreen> {
   Map<String, Object?>? _estudiante;
   int _totalMaterias = 0;
@@ -18,12 +20,14 @@ class _InicioScreenState extends State<InicioScreen> {
   double _promedioGeneral = 0.0;
   bool _cargando = true;
 
+  // Al abrir la pantalla, consulta la información necesaria para construir el resumen.
   @override
   void initState() {
     super.initState();
     unawaited(_cargarResumen());
   }
 
+  // Método para cargar el perfil, las materias y las calificaciones, y calcular el promedio general.
   _cargarResumen() async {
     setState(() {
       _cargando = true;
@@ -55,6 +59,7 @@ class _InicioScreenState extends State<InicioScreen> {
     });
   }
 
+  // Organiza los datos del estudiante, los indicadores académicos y los accesos a otras secciones.
   @override
   Widget build(BuildContext context) {
     final String nombreEstudiante =

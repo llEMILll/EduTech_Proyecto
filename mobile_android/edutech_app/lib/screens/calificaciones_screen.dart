@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../db/database_helper.dart';
 
+// Pantalla para registrar, consultar y eliminar las calificaciones de cada materia.
 class CalificacionesScreen extends StatefulWidget {
   const CalificacionesScreen({super.key});
 
@@ -9,6 +10,7 @@ class CalificacionesScreen extends StatefulWidget {
   State<CalificacionesScreen> createState() => _CalificacionesScreenState();
 }
 
+// Administra la materia seleccionada, los campos de evaluación y la lista de notas.
 class _CalificacionesScreenState extends State<CalificacionesScreen> {
   final TextEditingController _evaluacionController = TextEditingController();
   final TextEditingController _notaController = TextEditingController();
@@ -18,12 +20,14 @@ class _CalificacionesScreenState extends State<CalificacionesScreen> {
   int? _materiaSeleccionadaId;
   bool _cargando = true;
 
+  // Carga las materias y calificaciones al abrir la pantalla.
   @override
   void initState() {
     super.initState();
     unawaited(_cargarDatos());
   }
 
+  // Libera los controladores utilizados en los campos de evaluación y nota.
   @override
   void dispose() {
     _evaluacionController.dispose();
@@ -31,6 +35,7 @@ class _CalificacionesScreenState extends State<CalificacionesScreen> {
     super.dispose();
   }
 
+  // Método para consultar materias y calificaciones, y conservar una selección válida de materia.
   _cargarDatos() async {
     setState(() {
       _cargando = true;
@@ -59,6 +64,7 @@ class _CalificacionesScreenState extends State<CalificacionesScreen> {
     });
   }
 
+  // Método para validar y registrar una nota asociada a la materia seleccionada.
   _guardarCalificacion() async {
     final int? materiaId = _materiaSeleccionadaId;
     final String evaluacion = _evaluacionController.text.trim();
@@ -96,11 +102,13 @@ class _CalificacionesScreenState extends State<CalificacionesScreen> {
     await _cargarDatos();
   }
 
+  // Método para eliminar una calificación y actualizar la información visible.
   _eliminarCalificacion(int id) async {
     await DatabaseHelper.instance.eliminarCalificacion(id);
     await _cargarDatos();
   }
 
+  // Muestra el formulario para registrar notas y el listado de evaluaciones guardadas.
   @override
   Widget build(BuildContext context) {
     return Scaffold(

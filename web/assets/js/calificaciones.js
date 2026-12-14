@@ -1,9 +1,10 @@
 /**
- * ARCHIVO: web/assets/js/calificaciones.js
+ 
  * DESCRIPCIÓN: Consume los datos reales desde PHP/MySQL vía Fetch API
  *              y filtra/ordena dinámicamente en el DOM sin recargar la página.
  */
 
+// Arreglo donde se guardan temporalmente las calificaciones recibidas del servidor.
 let registroCalificaciones = [];
 
 const inputBusqueda = document.getElementById("inputBusqueda");
@@ -11,16 +12,19 @@ const selectEstado  = document.getElementById("selectEstado");
 const selectOrden   = document.getElementById("selectOrden");
 const tbody         = document.getElementById("tbodyCalificaciones");
 
-// 1. Cargar datos reales desde el backend PHP + MySQL
+// 1. Cargar datos desde el backend PHP + MySQL
+// Consulta las calificaciones del estudiante y prepara los datos para mostrarlos.
 async function cargarCalificacionesDesdeMySQL() {
     try {
         const respuesta = await fetch("backend/controllers/api_calificaciones.php");
         const resultado = await respuesta.json();
 
+        // Comprueba que el backend haya respondido correctamente.
         if (!resultado.exito) {
             throw new Error(resultado.mensaje || "Error al consultar MySQL");
         }
 
+        // Convierte las notas y la asistencia a valores numéricos para poder ordenarlos.
         // Convertimos los tipos numéricos que llegan desde MySQL
         registroCalificaciones = resultado.datos.map((item) => ({
             codigo: item.codigo,
@@ -45,11 +49,13 @@ async function cargarCalificacionesDesdeMySQL() {
 }
 
 // 2. Filtrar y ordenar en el DOM sin recargar la página
+// Aplica los filtros seleccionados y vuelve a construir el contenido de la tabla.
 function actualizarTablaCalificaciones() {
     const termino = inputBusqueda.value.trim().toLowerCase();
     const estadoFiltro = selectEstado.value;
     const criterioOrden = selectOrden.value;
 
+    // Conserva solo las materias que coinciden con la búsqueda y el estado elegido.
     const filtradas = registroCalificaciones.filter((item) => {
         const coincideTexto =
             item.materia.toLowerCase().includes(termino) ||
@@ -59,6 +65,7 @@ function actualizarTablaCalificaciones() {
         return coincideTexto && coincideEstado;
     });
 
+    // Ordena el resultado por nombre de materia o por nota final.
     filtradas.sort((a, b) => {
         if (criterioOrden === "materia-asc") return a.materia.localeCompare(b.materia);
         if (criterioOrden === "nota-desc") return b.final - a.final;
@@ -66,6 +73,7 @@ function actualizarTablaCalificaciones() {
         return 0;
     });
 
+    // Limpia las filas anteriores antes de mostrar el nuevo resultado.
     tbody.innerHTML = "";
 
     if (filtradas.length === 0) {
@@ -79,6 +87,7 @@ function actualizarTablaCalificaciones() {
         return;
     }
 
+    // Crea una fila por cada materia y marca visualmente si está aprobada o reprobada.
     filtradas.forEach((item) => {
         const esAprobado = item.estado === "APROBADO";
         const fila = document.createElement("tr");
@@ -100,6 +109,8 @@ function actualizarTablaCalificaciones() {
     });
 }
 
+// Activa los filtros cuando el usuario cambia la búsqueda, el estado o el orden.
+// Inicia la consulta de calificaciones al abrir la página.
 document.addEventListener("DOMContentLoaded", () => {
     inputBusqueda.addEventListener("input", actualizarTablaCalificaciones);
     selectEstado.addEventListener("change", actualizarTablaCalificaciones);

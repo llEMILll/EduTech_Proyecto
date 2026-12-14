@@ -1,10 +1,11 @@
 /**
- * ARCHIVO: web/assets/js/auth.js
  * DESCRIPCIÓN: Verifica sesión activa y gestiona el cierre de sesión.
  */
 
+// Comprueba que el usuario siga autenticado antes de mostrar las páginas privadas.
 async function verificarSesion() {
     try {
+        // Consulta al backend el estado actual de la sesión.
         const respuesta = await fetch("backend/controllers/estado_sesion.php", {
             credentials: "same-origin"
         });
@@ -19,6 +20,7 @@ async function verificarSesion() {
             return;
         }
 
+        // Coloca el nombre del estudiante en la barra de navegación.
         const spanUsuario = document.getElementById("nombreUsuarioActivo");
         if (spanUsuario && data.estudiante) {
             spanUsuario.textContent = `${data.estudiante.nombres} ${data.estudiante.apellidos}`;
@@ -28,6 +30,7 @@ async function verificarSesion() {
     }
 }
 
+// Envía la solicitud para cerrar la sesión y regresar a la página de acceso.
 async function cerrarSesion(evento) {
     evento.preventDefault();
     try {
@@ -42,6 +45,7 @@ async function cerrarSesion(evento) {
     }
 }
 
+// Al cargar la página, verifica la sesión y conecta el botón de salida.
 document.addEventListener("DOMContentLoaded", () => {
     verificarSesion();
 

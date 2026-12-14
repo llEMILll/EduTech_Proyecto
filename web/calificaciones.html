@@ -1,5 +1,7 @@
+<!-- Vista para consultar y organizar las calificaciones del estudiante. -->
 <!DOCTYPE html>
 <html lang="es">
+<!-- Configuración de la página y estilos compartidos. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +12,7 @@
 
 
 <body>
+    <!-- Navegación del estudiante y acceso a la opción de cerrar sesión. -->
     <header class="main-header" role="banner">
         <a href="dashboard.html" class="brand-title">EduTech | Universidad Innovación</a>
         <nav class="main-nav" role="navigation" aria-label="Menú del estudiante">
@@ -20,9 +23,11 @@
         </nav>
     </header>
 
+    <!-- Sección principal donde se consultan las notas. -->
     <main class="container" role="main">
         <h1 class="page-title">Registro y Consulta de Calificaciones</h1>
 
+        <!-- Controles para buscar, filtrar por estado y ordenar las calificaciones. -->
         <section class="filter-panel" aria-label="Filtros de búsqueda y ordenamiento">
             <div>
                 <label for="inputBusqueda" class="form-label">Buscar por asignatura o código:</label>
@@ -48,6 +53,7 @@
             </div>
         </section>
 
+        <!-- Tabla que recibe las filas generadas desde JavaScript. -->
         <section class="table-container">
             <table class="data-table" aria-label="Tabla dinámica de calificaciones">
                 <thead>
@@ -62,13 +68,14 @@
                     </tr>
                 </thead>
                 <tbody id="tbodyCalificaciones">
-                    <!-- Filas inyectadas dinámicamente desde assets/js/calificaciones.js -->
+                    
                 </tbody>
             </table>
         </section>
     </main>
 
-    <!-- Vinculación limpia al script externo -->
+    <!-- Paths de script externos -->
+    <!-- Carga los datos de calificaciones y actualiza la tabla. -->
     <script src="assets/js/calificaciones.js"></script>
     <script src="assets/js/auth.js"></script>
 </body>

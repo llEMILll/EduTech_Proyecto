@@ -1,8 +1,8 @@
 /* ==========================================================================
-   ARCHIVO: web/assets/css/styles.css
-   DESCRIPCIÓN: Hoja de estilos principal con soporte responsivo (Media Queries)
+    Hoja de estilos principal con soporte responsivo (Media Queries)
    ========================================================================== */
 
+/* Variables de color */
 :root {
     --primary: #1E3A8A;
     --primary-hover: #1D4ED8;
@@ -20,12 +20,14 @@
     --radius: 8px;
 }
 
+/* Márgenes y tamaños para mantener una presentación exelente */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* Estilo general aplicado al contenido de todas las páginas. */
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg-body);
@@ -285,6 +287,7 @@ body {
 
 }
 
+/* Mensaje de error mostrado en el formulario de inicio de sesión. */
 .alert-error {
     background-color: var(--danger-bg);
     color: var(--danger-text);
@@ -296,6 +299,7 @@ body {
     font-weight: 600;
 }
 
+/* Nombre del estudiante que aparece en la barra de navegación. */
 .nav-user {
     color: #E2E8F0;
     font-size: 0.9rem;
@@ -303,6 +307,7 @@ body {
     align-self: center;
 }
 
+/* Apariencia del botón para cerrar la sesión. */
 .btn-logout {
     background-color: #B91C1C;
     color: var(--surface);

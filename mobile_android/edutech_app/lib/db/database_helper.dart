@@ -2,12 +2,15 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
+// Establece la conexión con SQLite y las operaciones de estudiantes, materias y calificaciones.
 class DatabaseHelper {
+  // Mantiene una única instancia del ayudante de base de datos para toda la aplicación.
   static final instance = DatabaseHelper._init();
   static Database? _database;
 
   DatabaseHelper._init();
 
+  // Devuelve la conexión existente o la crea la primera vez que se necesita.
   get database async {
     if (_database != null) {
       return _database!;
@@ -16,6 +19,7 @@ class DatabaseHelper {
     return _database!;
   }
 
+  // Obtiene la ruta local y abre el archivo SQLite indicado.
   _initDB(String filePath) async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
@@ -27,6 +31,7 @@ class DatabaseHelper {
     );
   }
 
+  // Crea las tablas principales y carga registros iniciales para probar la aplicación.
   _createDB(Database db, int version) async {
     await db.execute('''
       CREATE TABLE estudiante (
@@ -85,12 +90,14 @@ class DatabaseHelper {
     });
   }
 
+  // Método para consultar los datos del estudiante registrado.
   obtenerEstudiante() async {
     final Database db = await instance.database;
     final rows = await db.query('estudiante', limit: 1);
     return rows.isNotEmpty ? rows.first : null;
   }
 
+  // Método para actualizar el nombre y la carrera del estudiante seleccionado.
   actualizarEstudiante(int id, String nombre, String carrera) async {
     final Database db = await instance.database;
     return db.update(
@@ -101,6 +108,7 @@ class DatabaseHelper {
     );
   }
 
+  // Método para registrar una materia con su docente y cantidad de créditos.
   insertarMateria(String nombre, String docente, int creditos) async {
     final Database db = await instance.database;
     return db.insert('materia', {
@@ -110,16 +118,19 @@ class DatabaseHelper {
     });
   }
 
+  // Método para listar las materias, mostrando primero las registradas más recientemente.
   obtenerMaterias() async {
     final Database db = await instance.database;
     return db.query('materia', orderBy: 'id DESC');
   }
 
+  // Método para eliminar una materia por su identificador.
   eliminarMateria(int id) async {
     final Database db = await instance.database;
     return db.delete('materia', where: 'id = ?', whereArgs: [id]);
   }
 
+  // Método para guardar una calificación relacionada con una materia.
   insertarCalificacion(
     int materiaId,
     String evaluacion,
@@ -133,6 +144,8 @@ class DatabaseHelper {
     });
   }
 
+  // Método para listar calificaciones junto con el nombre de su materia.
+  // Si se recibe un identificador, limita la consulta a esa materia; de lo contrario, muestra todas.
   obtenerCalificaciones({int? materiaId}) async {
     final Database db = await instance.database;
     if (materiaId != null) {
@@ -152,6 +165,7 @@ class DatabaseHelper {
     ''');
   }
 
+  // Método para modificar el nombre de la evaluación y su nota.
   actualizarCalificacion(int id, String evaluacion, double nota) async {
     final Database db = await instance.database;
     return db.update(
@@ -162,6 +176,7 @@ class DatabaseHelper {
     );
   }
 
+  // Método para eliminar una calificación por su identificador.
   eliminarCalificacion(int id) async {
     final Database db = await instance.database;
     return db.delete('calificacion_local', where: 'id = ?', whereArgs: [id]);

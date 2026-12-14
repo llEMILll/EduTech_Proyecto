@@ -1,0 +1,2 @@
+-- Archivo reservado para definir la estructura de la base de datos EduTech.
+-- Actualmente no contiene sentencias SQL ni creación de tablas.

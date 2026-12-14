@@ -1,5 +1,7 @@
+<!-- Página de inicio de sesión de EduTech. -->
 <!DOCTYPE html>
 <html lang="es">
+<!-- Configuración inicial del sitio web -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +9,21 @@
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+    <!-- Encabezado con el nombre de la plataforma. -->
     <header class="main-header" role="banner">
         <a href="index.html" class="brand-title">EduTech | Universidad Innovación</a>
     </header>
 
+    <!-- Formulario de acceso: recoge correo o matrícula y contraseña. -->
     <main class="container" role="main">
         <section class="login-wrapper" aria-labelledby="login-heading">
             <h1 id="login-heading" class="page-title" style="text-align: center; margin-bottom: 0.25rem;">Acceso Institucional</h1>
             <p class="login-subtitle">Sistema Integral de Gestión Académica EduTech</p>
 
+            <!-- Área donde se muestran los mensajes si el acceso no se completa. -->
             <div id="alertaLogin" class="alert-error" role="alert" style="display: none;"></div>
 
+            <!-- Datos que se envían al controlador PHP para validar al estudiante. -->
             <form id="formLogin" method="POST">
                 <div class="form-group">
                     <label for="correo" class="form-label">Correo o Matrícula Institucional</label>
@@ -34,6 +40,7 @@
         </section>
     </main>
 
+    <!-- Script que procesa el inicio de sesión y la respuesta del servidor. -->
     <script src="assets/js/login.js"></script>
 </body>
 </html>

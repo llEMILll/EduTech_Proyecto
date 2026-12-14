@@ -9,6 +9,7 @@ use EduTech\Config\ConexionBD;
 use PDO;
 use InvalidArgumentException;
 
+// Representa al estudiante y reúne sus datos junto con las operaciones relacionadas.
 class Estudiante {
     private int $idEstudiante;
     private string $matricula;
@@ -18,6 +19,7 @@ class Estudiante {
     private string $carrera;
     private PDO $db;
 
+    // Inicializa los datos del estudiante, valida los campos y obtiene la conexión a la base de datos.
     public function __construct(
         int $idEstudiante,
         string $matricula,
@@ -36,6 +38,7 @@ class Estudiante {
         $this->db = $db ?? ConexionBD::obtenerConexion();
     }
 
+    // Métodos para consultar y actualizar el identificador del estudiante.
     public function getIdEstudiante(): int {
         return $this->idEstudiante;
     }
@@ -44,6 +47,7 @@ class Estudiante {
         $this->idEstudiante = $idEstudiante;
     }
 
+    // Métodos para consultar y limpiar la matrícula.
     public function getMatricula(): string {
         return $this->matricula;
     }
@@ -52,6 +56,7 @@ class Estudiante {
         $this->matricula = trim($matricula);
     }
 
+    // Métodos para consultar y limpiar los nombres.
     public function getNombres(): string {
         return $this->nombres;
     }
@@ -60,6 +65,7 @@ class Estudiante {
         $this->nombres = trim($nombres);
     }
 
+    // Métodos para consultar y limpiar los apellidos.
     public function getApellidos(): string {
         return $this->apellidos;
     }
@@ -68,6 +74,7 @@ class Estudiante {
         $this->apellidos = trim($apellidos);
     }
 
+    // Métodos para consultar y validar el correo institucional.
     public function getCorreo(): string {
         return $this->correo;
     }
@@ -79,6 +86,7 @@ class Estudiante {
         $this->correo = $correo;
     }
 
+    // Métodos para consultar y limpiar el nombre de la carrera.
     public function getCarrera(): string {
         return $this->carrera;
     }
@@ -87,9 +95,7 @@ class Estudiante {
         $this->carrera = trim($carrera);
     }
 
-    /**
-     * Retorna el historial de calificaciones del estudiante desde MySQL.
-     */
+    // Consulta las materias y notas asociadas al estudiante y devuelve el resultado como un arreglo.
     public function obtenerCalificaciones(): array {
         $sql = "SELECT 
                    c.codigo_curso AS codigo,

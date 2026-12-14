@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../db/database_helper.dart';
 
+// Pantalla destinada al registro, consulta y eliminación de materias.
 class MateriasScreen extends StatefulWidget {
   const MateriasScreen({super.key});
 
@@ -9,6 +10,7 @@ class MateriasScreen extends StatefulWidget {
   State<MateriasScreen> createState() => _MateriasScreenState();
 }
 
+// Administra los campos del formulario, la lista de materias y el estado de carga.
 class _MateriasScreenState extends State<MateriasScreen> {
   final TextEditingController _nombreController = TextEditingController();
   final TextEditingController _docenteController = TextEditingController();
@@ -18,12 +20,14 @@ class _MateriasScreenState extends State<MateriasScreen> {
   var _materias = [];
   bool _cargando = true;
 
+  // Carga las materias guardadas en SQLite al entrar en esta pantalla.
   @override
   void initState() {
     super.initState();
     unawaited(_cargarMaterias());
   }
 
+  // Libera los controladores de texto cuando la pantalla deja de utilizarse.
   @override
   void dispose() {
     _nombreController.dispose();
@@ -32,6 +36,7 @@ class _MateriasScreenState extends State<MateriasScreen> {
     super.dispose();
   }
 
+  // Método para consultar y actualizar la lista de materias que se muestra en pantalla.
   _cargarMaterias() async {
     setState(() {
       _cargando = true;
@@ -48,6 +53,7 @@ class _MateriasScreenState extends State<MateriasScreen> {
     });
   }
 
+  // Método para validar los datos del formulario y guardar una nueva materia.
   _agregarMateria() async {
     final String nombre = _nombreController.text.trim();
     final String docente = _docenteController.text.trim();
@@ -75,11 +81,13 @@ class _MateriasScreenState extends State<MateriasScreen> {
     await _cargarMaterias();
   }
 
+  // Método para eliminar la materia seleccionada y volver a cargar la lista.
   _eliminarMateria(int id) async {
     await DatabaseHelper.instance.eliminarMateria(id);
     await _cargarMaterias();
   }
 
+  // Construye el formulario de registro y la lista de materias con sus opciones de eliminación.
   @override
   Widget build(BuildContext context) {
     return Scaffold(

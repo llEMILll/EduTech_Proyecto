@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../db/database_helper.dart';
 
+// Pantalla para consultar y editar la información básica del estudiante.
 class PerfilScreen extends StatefulWidget {
   const PerfilScreen({super.key});
 
@@ -8,6 +9,7 @@ class PerfilScreen extends StatefulWidget {
   State<PerfilScreen> createState() => _PerfilScreenState();
 }
 
+// Mantiene los datos del perfil y controla la carga y el guardado de los cambios.
 class _PerfilScreenState extends State<PerfilScreen> {
   final TextEditingController _nombreController = TextEditingController();
   final TextEditingController _carreraController = TextEditingController();
@@ -16,12 +18,14 @@ class _PerfilScreenState extends State<PerfilScreen> {
   String _codigo = '';
   bool _cargando = true;
 
+  // Consulta el perfil guardado en SQLite cuando se abre la pantalla.
   @override
   void initState() {
     super.initState();
     _cargarPerfil();
   }
 
+  // Libera los controladores de los campos de nombre y carrera.
   @override
   void dispose() {
     _nombreController.dispose();
@@ -29,6 +33,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
     super.dispose();
   }
 
+  // Método para recuperar los datos del estudiante y colocarlos en el formulario.
   Future<void> _cargarPerfil() async {
     setState(() {
       _cargando = true;
@@ -49,6 +54,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
     });
   }
 
+  // Método para validar y guardar los cambios del nombre y la carrera.
   Future<void> _guardarPerfil() async {
     final int? id = _estudianteId;
     final String nombre = _nombreController.text.trim();
@@ -68,6 +74,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
     );
   }
 
+  // Construye el perfil y adapta la distribución del formulario a la orientación del dispositivo.
   @override
   Widget build(BuildContext context) {
     return Scaffold(

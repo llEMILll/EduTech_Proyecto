@@ -1,5 +1,7 @@
+<!-- Panel principal que se muestra después de iniciar sesión. -->
 <!DOCTYPE html>
 <html lang="es">
+<!-- Configuración de la página y carga de la hoja de estilos. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +10,7 @@
 </head>
 
 <body>
+    <!-- Menú principal: permite volver al panel o consultar calificaciones. -->
     <header class="main-header" role="banner">
         <a href="dashboard.html" class="brand-title">EduTech | Universidad Innovación</a>
         <nav class="main-nav" role="navigation" aria-label="Menú del estudiante">
@@ -18,9 +21,11 @@
         </nav>
     </header>
 
+    <!-- Contenido principal del panel académico. -->
     <main class="container" role="main">
         <h1 class="page-title">Panel Académico del Estudiante</h1>
 
+        <!-- Indicadores generales que resumen el estado académico del estudiante. -->
         <section class="kpi-grid" aria-label="Indicadores académicos">
             <article class="card">
                 <span class="kpi-label">Promedio Semestral</span>
@@ -36,6 +41,7 @@
             </article>
         </section>
 
+        <!-- Distribución del horario de clases y los avisos académicos. -->
         <section class="dashboard-columns">
             <article class="card">
                 <h2>Horario de Clases del Día</h2>
@@ -77,6 +83,7 @@
             </aside>
         </section>
     </main>
+    <!-- Comprueba que exista una sesión y habilita el cierre de sesión. -->
     <script src="assets/js/auth.js"></script>
 </body>
 </html>
